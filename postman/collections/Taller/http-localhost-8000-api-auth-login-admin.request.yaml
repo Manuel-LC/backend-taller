@@ -1,0 +1,18 @@
+$kind: http-request
+name: http://localhost:8000/api/auth/login/admin
+description: ""
+url: http://localhost:8000/api/auth/login/admin
+method: POST
+headers:
+  Accept: application/json
+  Referer: http://localhost:5173
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"admin\",\r
+
+    \    \"password\": \"admin123\"\r
+
+    }"
+order: 5000

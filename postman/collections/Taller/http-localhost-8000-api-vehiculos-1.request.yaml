@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:8000/api/vehiculos
+description: ""
+url: http://localhost:8000/api/vehiculos
+method: GET
+headers:
+  Accept: application/json
+  Referer: http://localhost:5173
+order: 7000

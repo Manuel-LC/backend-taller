@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://localhost:8000/api/auth/me
+description: ""
+url: http://localhost:8000/api/auth/me
+method: GET
+headers:
+  Accept: application/json
+  Referer: http://localhost:5173
+order: 4000
+scripts:
+  - type: beforeRequest
+    code: ""
+    language: text/javascript

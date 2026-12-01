@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://localhost:8000/api/auth/login
+description: ""
+url: http://localhost:8000/api/auth/login
+method: POST
+headers:
+  Accept: application/json
+  Referer: http://localhost:5173
+  Origin: http://localhost:5173
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"ana@example.com\",\r
+
+    \    \"password\": \"secret123\"\r
+
+    }"
+order: 3000
+scripts:
+  - type: beforeRequest
+    code: ""
+    language: text/javascript

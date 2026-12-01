@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://localhost:8000/api/auth/register
+description: ""
+url: http://localhost:8000/api/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"dni\": \"12345678Z\",\r
+
+    \    \"nombre\": \"Ana López\",\r
+
+    \    \"email\": \"ana@example.com\",\r
+
+    \    \"password\": \"secret123\",\r
+
+    \    \"password_confirmation\": \"secret123\",\r
+
+    \    \"telefono\": \"655444333\"\r
+
+    }"
+order: 2000

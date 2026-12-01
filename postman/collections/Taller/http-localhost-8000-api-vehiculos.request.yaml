@@ -1,0 +1,18 @@
+$kind: http-request
+name: http://localhost:8000/api/vehiculos
+description: ""
+url: http://localhost:8000/api/vehiculos
+method: POST
+headers:
+  Accept: application/json
+  Referer: http://localhost:5173
+body:
+  type: json
+  content: "{\r
+
+    \    \"matricula\":\"9999ZZZ\",\r
+
+    \    \"marca_modelo\":\"Seat León\"\r
+
+    }"
+order: 6000

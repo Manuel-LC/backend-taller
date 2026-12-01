@@ -1,0 +1,22 @@
+$kind: http-request
+name: http://localhost:8000/api/admin/servicios
+description: ""
+url: http://localhost:8000/api/admin/servicios
+method: POST
+headers:
+  Accept: application/json
+  Referer: http://localhost:5173
+body:
+  type: json
+  content: "{\r
+
+    \    \"nombre\":\"Frenos\",\r
+
+    \    \"descripcion\":\"Cambio de pastillas\",\r
+
+    \    \"precio\":120.00,\r
+
+    \    \"duracion_estimada\":60\r
+
+    }"
+order: 10000

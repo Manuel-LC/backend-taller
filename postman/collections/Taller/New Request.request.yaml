@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8000/sanctum/csrf-cookie
+method: GET
+order: 1000
