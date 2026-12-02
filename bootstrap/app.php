@@ -40,7 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
         | sesión válida en el guard 'admin'; si no, devuelve error.
         */
         $middleware->alias([
-            'auth.admin' => \app\Http\Middleware\AuthenticateAdmin::class,
+            'auth.admin' => \App\Http\Middleware\AuthenticateAdmin::class,
         ]);
     })
 
