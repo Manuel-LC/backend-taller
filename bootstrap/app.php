@@ -40,12 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
         | sesión válida en el guard 'admin'; si no, devuelve error.
         */
         $middleware->alias([
-            'auth.admin' => App\Http\Middleware\AuthenticateAdmin::class,
-        ]);
-
-        // BORRA ESTO CUANDO TERMINES DE TESTEAR
-        $middleware->validateCsrfTokens(except: [
-            '*',
+            'auth.admin' => \App\Http\Middleware\AuthenticateAdmin::class,
         ]);
     })
 
