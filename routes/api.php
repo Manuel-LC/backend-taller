@@ -66,8 +66,8 @@ Route::middleware('auth:web')->group(function () {
 |--------------------------------------------------------------------------
 | Rutas del panel (guard 'admin')
 |--------------------------------------------------------------------------
-| Protegidas con el middleware 'auth:admin' y agrupadas bajo el prefijo
-| 'admin'. Quien entra por aquí tiene acceso completo al panel.
+| Protegidas con el middleware 'auth:admin' y agrupadas bajo el prefijo 'admin'. 
+| Quien entra por aquí tiene acceso completo al panel.
 */
 Route::middleware('auth:admin')->prefix('admin')->group(function () {
     // Gestión de clientes
@@ -98,6 +98,7 @@ Route::middleware('auth:admin')->prefix('admin')->group(function () {
     Route::get('/reparaciones/{codigo}', [AdminOrdenReparacionController::class, 'show']);
     Route::post('/reparaciones', [AdminOrdenReparacionController::class, 'store']);
     Route::patch('/reparaciones/{codigo}/estado', [AdminOrdenReparacionController::class, 'cambiarEstado']);
+    Route::put('/reparaciones/{codigo}', [AdminOrdenReparacionController::class, 'update']);
 
     // Gestión de mecánicos
     Route::get('/mecanicos', [AdminMecanicoController::class, 'index']);

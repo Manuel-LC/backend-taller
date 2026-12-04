@@ -161,9 +161,9 @@ class CitaController extends Controller
                 'codigo' => $codigo,
                 'cita_id' => $cita->id,
                 'nif_mecanico' => null,
-                'descripcion' => $cita->comentario
+                'descripcion' => strip_tags($cita->comentario
                     ? $cita->comentario
-                    : 'Reparación iniciada automáticamente desde cita.',
+                    : 'Reparación iniciada automáticamente desde cita.'),
                 'estado' => 'RECIBIDO',
             ]);
         }

@@ -210,4 +210,36 @@ class OrdenReparacionController extends Controller
         // Solo se puede avanzar: el destino debe ser posterior al actual.
         return $posDestino > $posActual;
     }
+
+    /**
+    * Actualiza la descripción de una orden de reparación.
+    *
+    * Solo permite cambiar la descripción.
+    */
+
+    public function update(Request $request, string $codigo)
+    {
+        $reparacion = OrdenReparacion::where('codigo', $codigo)->first();
+
+        if (! $reparacion) {
+            return response()->json(['mensaje' => 'Reparación no encontrada'], 404);
+        }
+
+        $datos = $request->validate([
+            'descripcion' => ['required', 'string', 'max:500'],
+            'nif_mecanico' => ['nullable', 'string', 'size:9', 'exists:mecanicos,nif'],
+        ], [
+            'descripcion.required' => 'La descripción es obligatoria.',
+            'descripcion.max' => 'La descripción no puede superar los 500 caracteres.',
+        ]);
+
+        // strip_tags elimina cualquier HTML que el usuario haya escrito.
+        // Evita que se guarden etiquetas como <b>, <script>, etc.
+        $reparacion->update([
+            'descripcion' => strip_tags($datos['descripcion']),
+            'nif_mecanico' => $datos['nif_mecanico'] ?? null,
+        ]);
+
+        return response()->json($reparacion->load(['cita.usuario', 'cita.vehiculo', 'cita.servicio', 'mecanico']));
+    }
 }

@@ -9,15 +9,13 @@ use Illuminate\Database\Eloquent\Model;
 *
 * Tabla: ordenes_reparacion (clave primaria: codigo, VARCHAR(20)).
 *
-* Una orden de reparación nace siempre de una cita confirmada.
-* La crea un empleado desde el panel del taller cuando el coche entra a repararse. 
+* Una orden de reparación se crea automáticamente a partir de una cita en curso, que es cuando 
+* el coche entra a repararse. 
 * El cliente nunca crea órdenes de reparación, solo consulta su estado e historial.
 *
-* El mecánico responsable se asigna al crear la orden y es obligatorio porque toda reparación 
-* tiene un mecánico responsable.
+* Después de crearse, el admin debe editar la descripción y asignarle un mecánico responsable
 *
-* El código (formato OR-XXXXXX) se genera en la aplicación al
-* crear la orden, con reintento si hay coincidencia.
+* El código (formato OR-XXXXXX) se genera en la aplicación al crear la orden, con reintento si hay coincidencia.
 */
 
 class OrdenReparacion extends Model
