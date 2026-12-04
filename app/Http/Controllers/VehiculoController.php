@@ -71,8 +71,8 @@ class VehiculoController extends Controller
     public function store(Request $request)
     {
         $datos = $request->validate([
-            'matricula' => ['required', 'string', 'max:10', 'unique:vehiculos,matricula'],
-            'marca_modelo' => ['required', 'string', 'max:150'],
+            'matricula' => ['required', 'string', 'max:7', 'unique:vehiculos,matricula', 'regex:/^\d{4}[A-Z]{3}$/'],
+            'marca_modelo' => ['required', 'string', 'max:50'],
             'anio_matriculacion' => ['nullable', 'integer', 'min:1900', 'max:' . date('Y')],
             'tipo_combustible' => ['required', 'in:GASOLINA,DIESEL,HIBRIDO,ELECTRICO,OTRO'],
             'kilometraje' => ['required', 'integer', 'min:0'],
@@ -112,8 +112,8 @@ class VehiculoController extends Controller
         }
 
         $datos = $request->validate([
-            'matricula' => ['sometimes', 'string', 'max:7'],
-            'marca_modelo' => ['string', 'max:150'],
+            'matricula' => ['required', 'string', 'max:7', Rule::unique('vehiculos', 'matricula')->ignore($matricula, 'matricula'), 'regex:/^\d{4}[A-Z]{3}$/'],
+            'marca_modelo' => ['string', 'max:50'],
             'anio_matriculacion' => ['nullable', 'integer', 'min:1900', 'max:' . date('Y')],
             'tipo_combustible' => ['required', 'in:GASOLINA,DIESEL,HIBRIDO,ELECTRICO,OTRO'],
             'kilometraje' => ['required', 'integer', 'min:0'],

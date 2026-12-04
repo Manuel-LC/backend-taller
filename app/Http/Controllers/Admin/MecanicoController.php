@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Mecanico;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 /**
  * Controlador del panel de administrador para gestionar mecánicos.
@@ -74,7 +75,7 @@ class MecanicoController extends Controller
         }
 
         $datos = $request->validate([
-            'nif' => ['sometimes', 'string', 'size:9'],
+            'nif' => ['sometimes', 'string', 'size:9', Rule::unique('mecanicos', 'nif')->ignore($nif, 'nif')],
             'nombre' => ['sometimes', 'string', 'max:200'],
             'telefono' => ['sometimes', 'string', 'size:9'],
         ]);

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cita;
+use App\Models\OrdenReparacion;
+use App\Services\CodigoOrdenService;
 use Illuminate\Http\Request;
 
 /**
@@ -13,7 +15,7 @@ use Illuminate\Http\Request;
 *  - GET    /admin/citas                       -> lista todas las citas.
 *  - GET    /admin/citas/{id}                  -> datos de cualquier cita.
 *  - PATCH  /admin/citas/{id}/confirmar        -> confirma una cita pendiente
-*  - PATCH  /admin/citas/{id}/iniciar          -> pasa a EN_CURSO.
+*  - PATCH  /admin/citas/{id}/iniciar          -> pasa a EN_CURSO y crea la orden de reparación automáticamente.
 *  - PATCH  /admin/citas/{id}/completar        -> pasa a COMPLETADA.
 *  - PATCH  /admin/citas/{id}/cancelar         -> cancela una cita.
 *
@@ -31,6 +33,9 @@ use Illuminate\Http\Request;
 
 class CitaController extends Controller
 {
+    public function __construct(
+        private CodigoOrdenService $codigoService
+    ) {}
     /**
     * Lista todas las citas, con relaciones cargadas.
     *
@@ -113,10 +118,25 @@ class CitaController extends Controller
     *
     * Se llama cuando el vehículo llega al taller y se empieza a atender.
     *
-    * @param  int  $id       Identificador de la cita.
-    * @return \Illuminate\Http\JsonResponse  Cita actualizada, o error.
+
     */
 
+    /**
+    * Pasa una cita CONFIRMADA a EN_CURSO y crea automáticamente una orden de reparación si no existe ya.
+    *
+    * Al iniciar la cita, el vehículo ya está en el taller y se empieza a trabajar en él. 
+    * En ese momento se crea la orden de reparación con:
+    *  - codigo: generado aleatoriamente por CodigoOrdenService.
+    *  - cita_id: la cita que se está iniciando.
+    *  - nif_mecanico: NULL (el admin lo asigna después desde el panel de reparaciones).
+    *  - descripcion: el comentario de la cita, o un texto por defecto si no tiene.
+    *  - estado: RECIBIDO.
+    *
+    * En caso de que la cita ya tenga una orden, no se crea otra.
+    * 
+    * @param  int  $id       Identificador de la cita.
+    * @return \Illuminate\Http\JsonResponse  Cita actualizada, o error.
+     */
     public function iniciar(int $id)
     {
         $cita = Cita::find($id);
@@ -132,6 +152,21 @@ class CitaController extends Controller
         }
 
         $cita->update(['estado' => 'EN_CURSO']);
+
+        // Crear automáticamente la orden de reparación si no existe.
+        if (! $cita->ordenReparacion) {
+            $codigo = $this->codigoService->generar();
+
+            OrdenReparacion::create([
+                'codigo' => $codigo,
+                'cita_id' => $cita->id,
+                'nif_mecanico' => null,
+                'descripcion' => $cita->comentario
+                    ? $cita->comentario
+                    : 'Reparación iniciada automáticamente desde cita.',
+                'estado' => 'RECIBIDO',
+            ]);
+        }
 
         return response()->json($cita->fresh()->load(['usuario', 'vehiculo', 'servicio']));
     }

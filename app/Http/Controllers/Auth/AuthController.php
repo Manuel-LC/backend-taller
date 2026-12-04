@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Cita;
 use App\Models\OrdenReparacion;
 use App\Models\Usuario;
+use Illuminate\Validation\Rule;
 
 /**
  * Controlador con endpoints de sesión compartidos por clientes y admins.
@@ -138,10 +139,10 @@ class AuthController extends Controller
         $usuario = Auth::guard('web')->user();
 
         $datos = $request->validate([
-            'dni' => ['required', 'string', 'size:9'],
-            'nombre' => ['required', 'string', 'max:200'],
-            'email' => ['required', 'email', 'max:150'],
-            'telefono' => ['nullable', 'string', 'size:9'],
+            'dni' => ['required', 'string', 'size:9', Rule::unique('usuarios', 'dni')->ignore($usuario->dni, 'dni')],
+            'nombre' => ['required', 'string', 'max:50'],
+            'email' => ['required', 'email', 'max:50', Rule::unique('usuarios', 'email')->ignore($usuario->dni, 'dni')],
+            'telefono' => ['required', 'string', 'size:9'],
         ], [
             'dni.unique' => 'Ya existe un usuario con ese DNI.',
             'email.unique' => 'Ya existe un usuario con ese email.',
@@ -149,7 +150,7 @@ class AuthController extends Controller
             'telefono.size' => 'El teléfono debe tener 9 dígitos.',
         ]);
 
-        $usuario->update([
+        Usuario::where('dni', $usuario->dni)->update([
             'dni' => strtoupper($datos['dni']),
             'nombre' => $datos['nombre'],
             'email' => $datos['email'],

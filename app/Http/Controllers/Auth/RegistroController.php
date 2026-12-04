@@ -42,10 +42,13 @@ class RegistroController extends Controller
        
         $datos = $request->validate([
             'dni' => ['required', 'string', 'size:9', 'unique:usuarios,dni'],
-            'nombre' => ['required', 'string', 'max:200'],
-            'email' => ['required', 'email', 'max:150', 'unique:usuarios,email'],
-            'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'nombre' => ['required', 'string', 'max:50'],
+            'email' => ['required', 'email', 'max:50', 'unique:usuarios,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed',  'regex:/^(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,}$/'],
             'telefono' => ['required', 'string', 'size:9'],
+        ], [
+            'password.regex' => 'La contraseña debe tener mínimo 8 caracteres, un número y un símbolo.',
+            'password.min' => 'La contraseña debe tener mínimo 8 caracteres.',
         ]);
        
         $usuario = Usuario::create([
